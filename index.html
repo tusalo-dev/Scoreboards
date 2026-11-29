@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PelikelloBasicDemo</title>
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 10px env(safe-area-inset-bottom,0px);--bg:#e9ecf1;--tx:#1a1d24;--sub:#5b6472}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--tx:#e6e8ec;--sub:#9aa3b0}}
+:root[data-theme="dark"]{--bg:#14161a;--tx:#e6e8ec;--sub:#9aa3b0}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center}
+.w{width:100%;max-width:440px;padding:10px 0 24px}
+h1{font-size:15px;margin:4px 2px 8px;color:var(--sub);font-weight:600}
+.sb{background:#000;color:#ffb21f;border-radius:10px;padding:8px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;transition:filter .2s}
+.sbh{display:flex;justify-content:space-between;font-size:12px;opacity:.85}
+.sbm{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;text-align:center}
+.sbm small{display:block;font-size:11px;opacity:.8}.sbm b{font-size:44px;line-height:1}
+#st{font-size:40px;font-weight:700}
+.sbp{display:grid;grid-template-columns:1fr 1fr;font-size:12px;min-height:34px;text-align:center;color:#ff7a5a}
+.dev{margin-top:12px;background:#2c3038;border-radius:14px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.top{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:8px}
+.lcd{background:#a9c24a;color:#1f2a0c;border:3px solid #5d6b2c;border-radius:6px;font:700 10.5px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:5px 5px;white-space:pre;overflow:hidden;min-height:80px}
+.cols{display:grid;grid-template-columns:82px 1fr 82px;gap:4px}
+.pan{background:#8e9bb0;border-radius:8px;padding:5px;display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:start}
+.pan .t{grid-column:1/3;text-align:center;font:700 10px system-ui;color:#2c3a52}
+.k{position:relative}.k i{position:absolute;top:2px;right:4px;font:700 9px system-ui;font-style:normal;opacity:.7}.mid .k{font-size:10px;padding:0}.pan .k{font-size:7.5px;padding:9px 0 0;min-height:50px}.pan .k[data-k$=":up"],.pan .k[data-k$=":dn"],.pan .k[data-k$=":p3"],.pan .k[data-k$=":p2"]{font-size:14px}.pan{padding:4px;gap:4px}.dev{padding:6px}.ctr{display:flex;flex-direction:column;gap:5px;min-width:0}.mid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(3,auto);gap:5px;align-content:start;background:#6f7b90;border-radius:8px;padding:5px}
+.k{border:1px solid #5a6578;border-radius:6px;background:#dde2ea;color:#222;font:700 12px system-ui;min-height:46px;padding:2px;box-shadow:0 2px 0 rgba(0,0,0,.4);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.k:active{transform:translateY(2px);box-shadow:none}
+.y{background:#ecebb8}.b{background:#4aa3e8;color:#06223a}.g{background:linear-gradient(#4fe08a,#1fa84f);color:#06240f;border-color:#12803a}.r{background:linear-gradient(#f26a6a,#d62828);color:#fff;border-color:#9b1a1a}.o{background:linear-gradient(#ffd83a,#f2b400);color:#2b2200;border-color:#b58500}.d{opacity:.85}
+.hint{font-size:12px;color:var(--sub);margin:12px 2px 0;line-height:1.5}
+details{margin-top:8px;font-size:12px;color:var(--sub)}summary{cursor:pointer}
+</style><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2c3038">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PelikelloBasicDemo">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head><body><div class="w">
+<h1>PelikelloBasicDemo</h1>
+<div class="sb" id="sb">
+ <div class="sbh"><span id="sbp"></span><span id="sbc"></span></div>
+ <div class="sbm"><div><small>KOTI</small><b id="sh">0</b></div><div id="st">20:00</div><div><small>VIERAS</small><b id="sg">0</b></div></div>
+ <div class="sbp"><div id="ph"></div><div id="pg"></div></div>
+</div>
+<div class="dev">
+ <div class="top">
+  <button class="k y" data-k="f1">F1</button><button class="k y" data-k="f2">F2</button>
+  <button class="k b" data-k="time">TIME</button><button class="k b" data-k="period">PERIOD</button><button class="k b" data-k="horn">HORN</button>
+  <button class="k y" data-k="f3">F3</button><button class="k y" data-k="f4">F4</button>
+ </div>
+ <div class="cols">
+  <div class="pan"><div class="t">HOME</div>
+   <button class="k d" data-k="h:bo">BONUS<i>1</i></button><button class="k d" data-k="h:po">POSS<i>2</i></button>
+   <button class="k" data-k="h:to">TIME OUT<i>3</i></button><button class="k" data-k="h:fo">FOULS<i>4</i></button>
+   <button class="k" data-k="h:p3">+3<i>5</i></button><button class="k" data-k="h:up">▲</button>
+   <button class="k" data-k="h:p2">+2</button><button class="k" data-k="h:dn">▼</button></div>
+  <div class="ctr"><div class="lcd" id="lcd"></div><div class="mid">
+   <button class="k o" data-k="es" style="grid-area:1/1/3/2;align-self:center">ESC</button>
+   <button class="k o" data-k="up" style="grid-area:1/2">▲</button><button class="k o" data-k="dn" style="grid-area:2/2">▼</button>
+   <button class="k o" data-k="en" style="grid-area:1/3/3/4;align-self:center">ENTER ↵</button>
+   <button class="k g" data-k="start" style="grid-area:3/1">START</button><button class="k r" data-k="stop" style="grid-area:3/3">STOP</button></div></div>
+  <div class="pan"><div class="t">GUEST</div>
+   <button class="k d" data-k="g:bo">BONUS<i>6</i></button><button class="k d" data-k="g:po">POSS<i>7</i></button>
+   <button class="k" data-k="g:to">TIME OUT<i>8</i></button><button class="k" data-k="g:fo">FOULS<i>9</i></button>
+   <button class="k" data-k="g:p3">+3<i>0</i></button><button class="k" data-k="g:up">▲</button>
+   <button class="k" data-k="g:p2">+2</button><button class="k" data-k="g:dn">▼</button></div>
+ </div>
+</div>
+<div class="hint">Pidä nuolinäppäintä pohjassa valikon arvoa muuttaessasi: arvo kiihtyy. ESC ×3 avaa päävalikon.</div>
+<details><summary>Näppäinten toiminnot</summary>
+<p>START/STOP: kello käyntiin/seis. TIME (kello seis): aika-valikko. PERIOD: seuraava erä/erätauko. HORN: summeri (pidä pohjassa). ▲/▼ kotona ja vieraalla: maali +1/−1 (▲ poistaa vastustajan lyhimmän 2 min jäähyn, jos Maali=Jäähy CLR on käytössä). +2: maali ilman jäähyn purkua. TIME OUT: aikalisä. FOULS: syötä jäähy. F2/F4: vaihda jäähyn pelinumero (valitse jäähy listalta). F1: taulun kirkkaus. Vähennys: paina ensin keskimmäistä ▼ ja 3 s sisällä PERIOD (erä −1) tai FOULS (valitse listalta poistettava jäähy) tai TIME OUT (palauta aikalisä).</p></details>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const D={periodLen:1200,breakLen:900,otLen:300,asc:0,periods:3,toLen:30,toCount:1,horn:2,mP:120,bP:120,MaP:300,m1:600,m2:300,clr:1,auto:0,showClock:0,warm:600,todOff:0};
+const PRE={'Jääkiekko':[1200,900,3],'Jääkiekko1':[900,600,3],'Jääkiekko2':[600,300,3],'Salibandy':[1200,600,3],'Käsipallo':[1800,600,2],'Jalkapallo':[2700,900,2]};
+const PT=[['M-Jäähy','mP','M'],['B-Jäähy','bP','B'],['Ma-Jäähy','MaP','Ma'],['Käytös 1','m1','K1'],['Käytös 2','m2','K2']];
+const ST=[['periodLen','Erän pituus','t'],['breakLen','Tauon kesto','t'],['otLen','Jatkoaj.kesto','t'],['asc','Peliaika','b',['LASKEVA','NOUSEVA']],['periods','Erien määrä','n',1,9],['toLen','Aikalis.kesto','t'],['toCount','Aikalisien määrä','n',0,9],['horn','Äänimerkin kesto','n',0,9],['mP','M-Jäähy','t'],['bP','B-Jäähy','t'],['MaP','Ma-Jäähy','t'],['m1','Käytös 1','t'],['m2','Käytös 2','t'],['clr','Maali=Jäähy CLR','b',['SULJETTU','KÄYTÖSSÄ']]];
+let S,ui=null,stack=[],esc=[],red=0,msgS='',msgT=0,br=0,ac,osc,hornOn=0;
+const p2=n=>String(n).padStart(2,'0');
+const fmt=s=>{s=Math.max(0,Math.round(s));return p2(Math.floor(s/60))+':'+p2(s%60)};
+const tod=s=>p2(Math.floor(s/3600)%24)+':'+p2(Math.floor(s/60)%60);
+const nowSec=()=>{const d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()};
+const todNow=()=>(nowSec()+D.todOff+86400)%86400;
+const note=s=>{msgS=s;msgT=Date.now()+2000};
+const lenFor=ph=>ph==='break'?D.breakLen:ph==='warm'?D.warm:(S.p>D.periods?D.otLen:D.periodLen);
+function setPhase(ph){S.phase=ph;S.len=S.clock=lenFor(ph);S.run=ph==='break'&&!!D.auto}
+function applyLen(){if(!S.run&&S.clock===S.len)S.len=S.clock=lenFor(S.phase)}
+function newGame(){S={sc:[0,0],pen:[[],[]],sel:[0,0],tos:[0,0],to:null,p:1,phase:'period',run:false,clock:D.periodLen,len:D.periodLen};ui=null;stack=[]}
+const label=()=>S.phase==='warm'?'LÄMMITYS':S.phase==='break'?'ERÄTAUKO':S.p>D.periods?'JATKOAIKA':'ERÄ '+S.p;
+const shown=()=>D.asc&&S.phase!=='warm'?S.len-S.clock:S.clock;
+/* audio */
+function hornStart(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(osc)return;osc=ac.createOscillator();const g=ac.createGain();g.gain.value=.15;osc.type='sawtooth';osc.frequency.value=380;osc.connect(g);g.connect(ac.destination);osc.start()}catch(e){}hornOn=1}
+function hornStop(){try{osc&&osc.stop()}catch(e){}osc=null;hornOn=0}
+function hornFor(s){if(!s)return;hornStart();setTimeout(hornStop,s*1000)}
+/* menus */
+function openMenu(title,items){stack.push(ui);ui={k:'m',title,items,i:0}}
+function openEdit(label,type,get,set,min=0,max=9){stack.push(ui);ui={k:'e',label,type,cur:get(),set,min,max}}
+function adjust(dir,st){const u=ui;if(u.type==='t')u.cur=Math.min(5999,Math.max(0,u.cur+dir*st));else if(u.type==='n')u.cur=Math.min(u.max,Math.max(u.min,u.cur+dir*(st>=10?5:1)));else u.cur=((u.cur+dir*60*st)%86400+86400)%86400}
+function mainMenu(){openMenu('PÄÄVALIKKO',[
+ {l:'Aloita uusi peli',a:()=>openMenu('VALITSE LAJI',Object.keys(PRE).map(n=>({l:n,a(){const p=PRE[n];D.periodLen=p[0];D.breakLen=p[1];D.periods=p[2];newGame()}})))},
+ {l:'Asetukset',a:()=>openMenu('ASETUKSET',ST.map(s=>({l:s[1],v:()=>s[2]==='t'?fmt(D[s[0]]):s[2]==='b'?s[3][D[s[0]]?1:0]:D[s[0]],
+  a(){if(s[2]==='b')D[s[0]]=D[s[0]]?0:1;else openEdit(s[1],s[2],()=>D[s[0]],v=>{D[s[0]]=v;applyLen()},s[3],s[4])}})))}])}
+function timeMenu(){openMenu('AIKA',[
+ {l:'Korjaa peliaika',a:()=>openEdit('Korjaa peliaika','t',()=>Math.round(S.clock),v=>S.clock=Math.min(v,Math.max(S.len,v)))},
+ {l:'Lämmitys',v:()=>fmt(D.warm),a:()=>openEdit('Lämmitys mm:ss','t',()=>D.warm,v=>{D.warm=v;setPhase('warm');stack=[]})},
+ {l:'Erän pituus',v:()=>fmt(D.periodLen),a:()=>openEdit('Erän pituus','t',()=>D.periodLen,v=>{D.periodLen=v;applyLen()})},
+ {l:'Tauon kesto',v:()=>fmt(D.breakLen),a:()=>openEdit('Tauon kesto','t',()=>D.breakLen,v=>{D.breakLen=v;applyLen()})},
+ {l:'Tauon kesto käsin',a:()=>S.phase!=='break'?note('VAIN TAUON AIKANA'):openEdit('Tauon kesto käsin','t',()=>Math.round(S.clock),v=>S.clock=v)},
+ {l:'Jatkoaj.kesto',v:()=>fmt(D.otLen),a:()=>openEdit('Jatkoaj.kesto','t',()=>D.otLen,v=>{D.otLen=v;applyLen()})},
+ {l:'Anna uusi peliaika',a:()=>openEdit('Uusi peliaika','t',()=>Math.round(S.clock),v=>S.clock=v)},
+ {l:'Anna loppuaika',a:()=>openEdit('Loppuaika (erän pituus)','t',()=>S.len,v=>{S.clock=Math.min(S.clock,v);S.len=v})},
+ {l:'Aseta kellonaika',a:()=>openEdit('Kellonaika hh:mm','c',()=>todNow(),v=>D.todOff=v-nowSec())},
+ {l:'Kellona.näytössä',v:()=>D.showClock?'KÄYNNISSÄ':'SULJETTU',a:()=>D.showClock^=1},
+ {l:'AutoStart',v:()=>D.auto?'KÄYNNISSÄ':'SULJETTU',a:()=>D.auto^=1}])}
+function penMenu(t){if(S.pen[t].length>=3)return note('JÄÄHYPAIKAT TÄYNNÄ');
+ openMenu('JÄÄHY '+(t?'VIERAS':'KOTI'),PT.map(p=>({l:p[0],v:()=>fmt(D[p[1]]),a(){numEdit(()=>null,v=>{S.pen[t].push({n:p[2],num:v,rem:D[p[1]]});stack=[]})}})))}
+const DIG={'h:bo':1,'h:po':2,'h:to':3,'h:fo':4,'h:p3':5,'g:bo':6,'g:po':7,'g:to':8,'g:fo':9,'g:p3':0};
+function numEdit(get,set){openEdit('PLAYER NUMBER:','n',get,set,0,99);ui.digits=1;ui.fresh=1}
+const pl=p=>p.n+' #'+p.num+' '+fmt(p.rem);
+function pickPen(t,m){if(!S.pen[t].length)return note('EI JÄÄHYJÄ');
+ openMenu(m==='DEL'?'POISTA JÄÄHY':'VAIHDA NUMERO',S.pen[t].map(p=>({l:pl(p),a(){if(m==='DEL'){S.pen[t].splice(S.pen[t].indexOf(p),1);ui=null;stack=[]}else numEdit(()=>p.num,v=>p.num=v)}})))}
+/* key handling */
+function press(k,st=1){
+ if(k==='start'){if(S.to){S.to=null;return}if(S.clock>0)S.run=true;return}
+ if(k==='stop'){S.run=false;return}
+ if(ui&&ui.digits&&k in DIG){const d=DIG[k];ui.cur=ui.fresh||ui.cur>=10?d:ui.cur*10+d;ui.fresh=0;return}
+ if(ui){if(k==='up'||k==='dn'){if(ui.k==='m')ui.i=(ui.i+(k==='up'?-1:1)+ui.items.length)%ui.items.length;else adjust(k==='up'?1:-1,st)}
+  else if(k==='en'){if(ui.k==='m')ui.items[ui.i].a();else if(ui.cur!=null){ui.set(ui.cur);ui=stack.pop()||null}}
+  else if(k==='es')ui=stack.pop()||null;return}
+ if(k==='es'){const n=Date.now();esc=esc.filter(x=>n-x<3000);esc.push(n);if(esc.length>=3){esc=[];mainMenu()}else note('ESC ×3 = PÄÄVALIKKO');return}
+ if(k==='dn'){red=Date.now()+3000;note('VÄHENNÄ: VALITSE');return}
+ if(k==='f1'){br=(br+1)%4;note('KIRKKAUS '+(4-br)+'/4');return}
+ if(k==='f2'||k==='f4'){pickPen(k==='f2'?0:1,'NUM');return}
+ if(k==='f3'){note('PELAAJAT: EI DEMOSSA');return}
+ if(k==='time'){if(S.run)return note('PYSÄYTÄ KELLO ENSIN');return timeMenu()}
+ if(k==='period'){if(S.run)return note('PYSÄYTÄ KELLO ENSIN');
+  if(red>Date.now()){red=0;if(S.phase==='period'&&S.p>1){S.p--;setPhase('period')}return}
+  if(S.phase==='warm')setPhase('period');else if(S.phase==='period')setPhase('break');else{S.p++;setPhase('period')}return}
+ if(k.includes(':')){const t=k[0]==='h'?0:1,c=k.slice(2),o=1-t,armed=red>Date.now();
+  if(c==='up'){S.sc[t]=Math.min(199,S.sc[t]+1);if(D.clr){const a=S.pen[o].filter(p=>p.n==='M'||p.n==='B').sort((x,y)=>x.rem-y.rem)[0];if(a){S.pen[o].splice(S.pen[o].indexOf(a),1);S.sel[o]=0}}}
+  else if(c==='dn')S.sc[t]=Math.max(0,S.sc[t]-1);
+  else if(c==='p2')S.sc[t]=Math.min(199,S.sc[t]+1);
+  else if(c==='to'){if(armed){red=0;S.tos[t]=Math.max(0,S.tos[t]-1);return}
+   if(S.tos[t]>=D.toCount)return note('EI AIKALISIÄ JÄLJELLÄ');S.run=false;S.tos[t]++;S.to={t,rem:D.toLen}}
+  else if(c==='fo'){if(armed){red=0;pickPen(t,'DEL')}else penMenu(t)}}
+}
+/* render */
+const pens=t=>S.pen[t].map(p=>p.num+' '+p.n+' '+fmt(p.rem)).join(' ')||'--';
+function render(){
+ let L;
+ if(ui&&ui.k==='m'){const n=ui.items.length,s=Math.max(0,Math.min(ui.i-1,n-3));L=[ui.title,...ui.items.slice(s,s+3).map((x,j)=>(s+j===ui.i?'>':' ')+x.l+(x.v?' '+x.v():''))]}
+ else if(ui){L=[ui.label,'',(ui.type==='t'?fmt(ui.cur):ui.type==='c'?tod(ui.cur):(ui.cur==null?'??':ui.cur)),ui.digits?'numerot 0-9, ENTER=OK':'▲▼ muuta  ENTER ok']}
+ else{const to=S.to;
+  L=[to?'AIKALISÄ '+(to.t?'VIERAS ':'KOTI ')+fmt(to.rem):label()+' '+fmt(shown())+' '+(S.run?'KÄY':'STOP'),
+   'K '+S.sc[0]+' - '+S.sc[1]+' V  AL '+(D.toCount-S.tos[0])+'/'+(D.toCount-S.tos[1]),'K '+pens(0),Date.now()<msgT?msgS:'V '+pens(1)]}
+ $('lcd').textContent=L.map(x=>String(x).slice(0,24)).join('\n');
+ $('sb').style.filter='brightness('+[1,.75,.55,.35][br]+')';
+ $('st').textContent=to_(S)?fmt(S.to.rem):fmt(shown());
+ $('sh').textContent=S.sc[0];$('sg').textContent=S.sc[1];
+ $('sbp').textContent=label()+(S.to?' · AIKALISÄ':'')+(hornOn?' · ♪':'');
+ $('sbc').textContent=D.showClock?tod(todNow()):'';
+ $('ph').innerHTML=S.pen[0].map(pl).join('<br>');
+ $('pg').innerHTML=S.pen[1].map(pl).join('<br>');
+}
+const to_=s=>!!s.to;
+let last=performance.now();
+setInterval(()=>{const n=performance.now(),dt=(n-last)/1000;last=n;
+ if(S.to){S.to.rem-=dt;if(S.to.rem<=0){S.to=null;hornFor(D.horn)}}
+ else if(S.run){S.clock-=dt;
+  if(S.phase==='period'){S.pen.forEach((a,t)=>{a.forEach(p=>p.rem-=dt);S.pen[t]=a.filter(p=>p.rem>0);if(S.sel[t]>=S.pen[t].length)S.sel[t]=0})}
+  if(S.clock<=0){S.clock=0;S.run=false;hornFor(D.horn)}}
+ render()},100);
+/* input */
+let tm,rep;const stopRep=()=>{clearTimeout(tm);clearInterval(rep)};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
+ if(k==='horn'){hornStart();return}
+ press(k);
+ if(ui&&(k==='up'||k==='dn')){let n=0;tm=setTimeout(()=>{rep=setInterval(()=>{n++;press(k,n>30?60:n>12?10:1)},90)},400)}
+ render()});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>{stopRep();if(hornOn&&!hornTimed)hornStop()}));
+const hornTimed=false;
+newGame();render();
+</script><script>
+let wl;async function lock(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
+lock();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')lock()});
+document.addEventListener('pointerdown',()=>{if(!wl||wl.released)lock()});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+</script></body></html>
